@@ -6,4 +6,4 @@ $secure = Read-Host 'Paste your GMI Cloud API key (input is hidden), then press 
 if ($secure.Length -lt 10) { Write-Host 'That is too short to be a key. Nothing was saved.'; exit 1 }
 New-Item -ItemType Directory -Force $dir | Out-Null
 ConvertFrom-SecureString $secure | Set-Content -Encoding ascii (Join-Path $dir 'gmi-key.dpapi')
-Write-Host "Saved, encrypted, to $dir. Tell Claude you are ready."
+Write-Host "Saved, encrypted, to $dir.."

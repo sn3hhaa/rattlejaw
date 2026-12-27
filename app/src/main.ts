@@ -16,11 +16,10 @@ import {Orbit} from './camera/Orbit'
 const TITLE='RATTLEJAW'
 document.title=TITLE
 const status=document.querySelector<HTMLElement>('#status')!
-status.textContent=TITLE+' …'
 async function boot(){
   const [dino,kit]=await Promise.all([Dino.load(),loadKit(),R.init()])
   const data=crossroads()
-  const {scene,renderer,render,fx}=stage(data),world=new R.World({x:0,y:-24,z:0})
+  const {scene,renderer,render,warm,fx}=stage(data),world=new R.World({x:0,y:-24,z:0})
   const pad=colliders(world,data);scene.add(dino.root)
   const motor=new Motor(world,new Vector3(...data.spawn)), orbit=new Orbit(),input=new Input(),clock=new Clock(),empty=new Input()
   motor.guard=clearance(data)
@@ -36,6 +35,9 @@ async function boot(){
   function menu(next:'start'|'pause'|'end'){
     mode=next;city.map.close();input.clear();city.hud.hidden=true;show(next,city.run)
   }
+  orbit.follow(dino.root,world,motor.collider,0,motor.low,0)
+  view(orbit.camera,dino.root.position,city.time,city.power,city.found)
+  audio.prepare();await warm(orbit.camera,dino.root.position);last=performance.now()
   document.body.append(renderer.domElement);menu('start')
   input.bind(renderer.domElement,()=>{if(mode==='play')menu('pause');else if(mode==='pause')start(false)},signal)
   window.addEventListener('keydown',e=>{

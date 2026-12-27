@@ -21,7 +21,9 @@ function post(renderer:T.WebGLRenderer){
     #include <colorspace_fragment>
   }`)
   const quad=new FullScreenQuad(blur)
-  return {u,draw(scene:T.Scene,camera:T.Camera,w:number,h:number){
+  return {u,async compile(scene:T.Scene,camera:T.Camera){
+    renderer.setRenderTarget(targets[0]);const ready=renderer.compileAsync(scene,camera);renderer.setRenderTarget(null);await ready
+  },draw(scene:T.Scene,camera:T.Camera,w:number,h:number){
     targets.forEach((t,i)=>t.setSize(Math.max(1,w>>i),Math.max(1,h>>i)))
     renderer.info.reset();renderer.setRenderTarget(targets[0]);renderer.render(scene,camera)
     quad.material=blur
@@ -64,5 +66,18 @@ export function stage(data:District){
     light.position.set(4,8-high*3,3+high*6).add(pos);light.target.position.copy(pos)
     fx.draw(scene,camera,w,h)
   }
-  return {renderer,scene,render,fx}
+  // Draw every piece once before the menu, so its shaders, textures and buffers are ready before play.
+  async function warm(camera:T.PerspectiveCamera,pos:T.Vector3){
+    await fx.compile(scene,camera)
+    const undo:(()=>void)[]=[]
+    scene.traverse(o=>{
+      const {visible,frustumCulled}=o;undo.push(()=>{o.visible=visible;o.frustumCulled=frustumCulled})
+      o.visible=true;o.frustumCulled=false
+      if(o instanceof T.InstancedMesh&&!o.count){o.count=1;undo.push(()=>o.count=0)}
+    })
+    render(camera,pos);for(const f of undo)f()
+    // Reading one pixel waits for the graphics card to finish.
+    const gl=renderer.getContext();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4))
+  }
+  return {renderer,scene,render,warm,fx}
 }

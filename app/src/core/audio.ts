@@ -1,7 +1,8 @@
 const tunes={open:[370,554,740,1109],jump:[242,363],alarm:[587,587],step:[97],cube:[740,1109],mark:[494,659,988],power:[110,165,220,330,440,660,880,988],hit:[144,70],lose:[330,294,220,165,82],win:[392,494,587,784,988,1175]}
 let ctx:AudioContext,bus:GainNode,level=.42
 export const audio={
-  unlock(){
+  // Opening the sound device can take seconds, so do it while loading. It stays silent until unlock.
+  prepare(){
     if(!window.AudioContext)return
     if(!ctx){
       ctx=new AudioContext();bus=ctx.createGain();bus.connect(ctx.destination);bus.gain.value=level
@@ -10,7 +11,10 @@ export const audio={
         const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.value=.012;o.connect(g).connect(bus);o.start()
       }
     }
-    void ctx.resume()
+  },
+  unlock(){
+    this.prepare()
+    if(ctx)void ctx.resume()
   },
   get volume(){return level},set volume(n:number){level=n;if(bus)bus.gain.setTargetAtTime(n,ctx.currentTime,.02)},
   play(id:keyof typeof tunes){
