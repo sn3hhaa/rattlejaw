@@ -1,0 +1,12 @@
+// The game's own sounds at the exact frames, its background hum, and the watermarks. No music.
+import fs from 'fs'; import { execFileSync } from 'child_process'
+const j = JSON.parse(fs.readFileSync('out/gameplay_film.json')), T = j.n / 60, SR = 48000, N = Math.ceil(T * SR), X = new Float32Array(N)
+const tunes = { open: [370, 554, 740, 1109], jump: [242, 363], alarm: [587, 587], step: [97], cube: [740, 1109], mark: [494, 659, 988], power: [110, 165, 220, 330, 440, 660, 880, 988], hit: [144, 70], lose: [330, 294, 220, 165, 82], win: [392, 494, 587, 784, 988, 1175] }
+const s0 = Math.floor((j.log[0]?.[0] || 0) / 60 * SR)
+for (let i = s0; i < N; i++) { const t = (i - s0) / SR; let v = 0; for (const hz of [55, 55.23, 110, 164.81, 220.4]) v += Math.sin(2 * Math.PI * hz * t); X[i] = v * .012 * Math.min(1, t * 2) }
+for (const [f, id] of j.log) { const short = id === 'step', rough = id === 'hit', long = id === 'power' || id === 'lose'; tunes[id].forEach((hz, i) => { const a = Math.floor((f / 60 + i * (long ? .24 : .085)) * SR), len = short ? .09 : long ? 1.2 : .34, pk = short ? .065 : .14; let ph = 0; for (let k = 0; k < len * SR && a + k < N; k++) { const t = k / SR, fr = short || rough ? hz * (41 / hz) ** (t / len) : hz; ph += fr / SR; const w = ph % 1, o = rough ? 2 * w - 1 : short ? 4 * Math.abs(w - .5) - 1 : Math.sin(2 * Math.PI * ph); X[a + k] += o * (t < .008 ? pk * t / .008 : pk * (.0001 / pk) ** ((t - .008) / (len - .008))) } }) }
+const b = Buffer.alloc(44 + N * 2); b.write('RIFF', 0); b.writeUInt32LE(36 + N * 2, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(N * 2, 40)
+let peak = 0; for (const v of X) peak = Math.max(peak, Math.abs(v)); for (let i = 0; i < N; i++) b.writeInt16LE(X[i] * .8 / peak * 32767, 44 + i * 2); fs.writeFileSync('play.wav', b)
+const wm = fs.readFileSync('watermark.txt', 'utf8').trim(); if (!wm.includes('y=38')) throw Error('watermark position not found')
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', 'out/gameplay.mp4', '-i', 'play.wav', '-vf', wm.replace('y=38', 'y=112'), '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-threads', '3', '-preset', 'medium', '-crf', '19', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'rattlejaw_gameplay_1080p60.mp4'], { stdio: 'inherit' })
+console.log('done', T.toFixed(1) + 's', 'peak', peak.toFixed(3))

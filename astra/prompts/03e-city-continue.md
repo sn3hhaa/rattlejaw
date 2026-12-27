@@ -1,0 +1,1 @@
+Continue the same task where you were. The operator only paused you between steps to give this session its own Blender window, so your jobs no longer wait for the dinosaur's. Your last action may not have been applied or reported; check before relying on it.

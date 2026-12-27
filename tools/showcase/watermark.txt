@@ -1,0 +1,1 @@
+drawtext=fontfile='C\:/Windows/Fonts/seguisb.ttf':text='X @sn3hhaa':x=w-tw-44:y=38:fontsize=30:fontcolor=white@0.95:box=1:boxcolor=0x100c20@0.42:boxborderw=12|18,drawtext=fontfile='C\:/Windows/Fonts/seguisb.ttf':text='GPT-6.3 Astra x GMI Cloud':x=44:y=h-th-40:fontsize=30:fontcolor=white@0.95:box=1:boxcolor=0x100c20@0.42:boxborderw=12|18

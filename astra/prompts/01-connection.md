@@ -1,0 +1,1 @@
+Connection check before the real work. Look at `references/dino-turnaround.png` with your image tool, then reply in at most 120 words: confirm you can see it by naming its most distinctive features, and say you are ready to build. Do not write any files yet.

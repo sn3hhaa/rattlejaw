@@ -1,0 +1,703 @@
+{"t":1797964855559,"type":"task","prompt":"The owner has limited the project to $25 of your API usage for now, and may raise it later. Keep the full vision, but reorder `docs/PLAN.md` so that the earliest tasks lead to a small, polished, playable game within that budget: the dinosaur with its core animations, the Neon Crossroads, Dino Run and a short story opening. Everything else follows as later expansions. Give each early task a rough dollar budget. Edit only that file, and keep it brief.\n","model":"openai/gpt-6.3-astra","endpoint":"https://api.gmi-serving.com/v1"}
+{"t":1797964855560,"type":"request","turn":1}
+{"t":1797964860139,"type":"call_start","name":"read_file","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b"}
+{"t":1797964860139,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"{\""}
+{"t":1797964860140,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"path"}
+{"t":1797964860140,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"\":\""}
+{"t":1797964860140,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"docs"}
+{"t":1797964860141,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"/"}
+{"t":1797964860141,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"PLAN"}
+{"t":1797964860141,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":".md"}
+{"t":1797964860141,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac43c9ea087d2a35d81a2d7f30f5b","d":"\"}"}
+{"t":1797964860187,"type":"usage","session":"02b-budget-order","responseId":"resp_070630fca40cf3a5016b2ac43b2df887d2b91c89e66bb4fdd0","model":"gpt-6.3-astra","input":980,"cachedInput":0,"output":21,"reasoning":0,"total":1001,"ms":4627,"estUsd":0.00868,"totals":{"calls":28,"input":259563,"cachedInput":224291,"output":11998,"reasoning":861,"total":271561,"modelMs":699767,"estUsd":0.8518124000000001}}
+{"t":1797964860189,"type":"result","name":"read_file","ok":true,"output":"# Production queue | NEON DINO — RUN THE LOST CITY\n\nStatus at handoff: design only. `app/src/main.ts` and `app/index.html` are stubs. No prototype or assets assumed. Work top to bottom; numbers are stable handoff IDs, not estimates. Read BRIEF, ARCHITECTURE and WORLD first. Reopen the relevant references, especially the turnaround for every hero pass.\n\n**Completion rules.** Check a box only after its acceptance check **and** the applicable gates below. Record task number, changed files, commands, seed/route, evidence paths, measurements and remaining issues at the end of this file. Update design contracts when deliberately changing them. Next session starts at first unchecked item.\n\n- Logic/data: add focused Vitest cases under `app/src`; run `typecheck`, `test` and `build`. A zero-test pass is not evidence.\n- Visual/interaction: use Chrome `playtest`, actual controls, reload, inspect console and **view** captured images. Test entry, exit and repeat, not just a debug warp. No new errors or missing files.\n- Art: save generator, editable project and runtime export; view Blender renders and in-engine GLB at intended scale and distance. Check UVs, normals, origins, mats, clips, bounds and budget. No shipping greyboxes.\n- Every district finish includes both power states, unique landmark and dressing, complete traversable paths, interaction and sound hooks, **10 cubes / 5 tokens / 3 fragments**, safe save/return, on-foot approach and reverse traversal, before/after captures at street and roof level. Later audio pass replaces test tones.\n\n## 1 — Make the design measurable\n\n- [ ] 01 Boot and lifecycle. Local WebGL2 canvas, Rapier init, loaders, error/retry screen, mode scopes and dev readout. **Done:** cold load, resize, forced missing asset and three teardown/restarts leave one loop and no leaked handlers.\n- [ ] 02 Clock, actions and replay. **Done:** same recorded inputs at 30/60/144 render Hz produce identical tick actions; one jump per edge, no movement after blur/pause.\n- [ ] 03 Content contracts. Encode WORLD survey, anchors, prerequisites and paths; validators and debug map. **Done:** duplicate IDs and dangling links fail tests; both branch orders reach seven cores, no early SK route.\n- [ ] 04 Blender → Three calibration and cache. **Done:** asymmetric metre prop, hinged child, emissive swatch and two instances load facing correct way; releasing one preserves other, releasing both frees resources.\n- [ ] 05 Collision test room. **Done:** stand on ramp, ride lift, block on wall/ceiling, walk steps, detect trigger once, recover from pit; overlay agrees with floors.\n- [ ] 06 Exploration motor. **Done:** verify walk/run/sprint, turn, crouch/slide, climb, buffered/coyote and double jumps against measured WORLD gaps, headroom and apex; cannot air-reset a third time.\n- [ ] 07 Orbit camera. **Done:** rotate through narrow alley, under arch, on stairs and beside moving lift without wall clips or losing landing; mouse and key control, recenter and sensitivity work.\n- [ ] 08 Whole-city greybox. Build seven volumes, switchbacks, shutters, ladders, shortcut toggles and challenge paths. **Done:** walk every link using placeholder switches, climb to 76 m, trace both loops back, measure `dash` and `belt` times; resolve impossible jumps and bypasses now.\n- [ ] 09 Streaming skeleton. **Done:** sprint across seams and ride high lifts with artificial slow loads; no unloaded floors, visible holes, duplicate sensors or stale results after warp/return.\n\n## 2 — Hero first, then one finished block\n\n- [ ] 10 Skull likeness. Sculpt smooth ceramic shell, rear plates, recessed stepped dark sockets, paired nostrils, hinged smile and interlocking little teeth. **Done:** match front/back/both profiles to turnaround crops, inspect three-quarter and underside; no painted-on voids or scary proportions.\n- [ ] 11 Mechanical silhouette. Build torso, neck, dark pivots, tiny articulated arms and fingers, short legs, large split feet, tapering segmented tail. **Done:** centred 1.50 m rest pose matches all four outlines and rear spine spacing; clean articulation clearances.\n- [ ] 12 Hero surfaces. Place individual glossy cyan/blue/pink/purple/yellow blocks, fasteners, UV textures and amber chest with pixel glyph. **Done:** compare four matched orthographic renders and in-city close-up to reference, verify ceramic highlights, dark sockets, readable glow, triangle/draw caps.\n- [ ] 13 Rig/export. **Done:** named controller/deform hierarchy, rigid bindings, accessory sockets and jaw/tail extremes survive GLB inspection; no scale drift, tearing or root travel.\n- [ ] 14 Locomotion clips `idle`, `walk`, `run`, `sprint`, `turn`, `tail`, `look_around`. **Done:** view loop boundaries and heel contacts, measure stride, show follow-through in tail, jaw and skull.\n- [ ] 15 Action clips `jump`, `double_jump`, `fall`, `land`, `slide`, `crouch`, `celebrate`, `collect`, `damage`, `interact`. **Done:** inspect every exported clip, silhouettes and return pose; no limb, tail or floor penetration in key poses.\n- [ ] 16 Presenter/blending. **Done:** play obstacle room at all speeds with final rig; foot contact tracks travel, jumps/landings sync, slide fits clearance, pickup never cancels movement, reactions recover cleanly.\n- [ ] 17 City construction kit. Modular walls/corners, roofs, window bands, stairs, bridges, supports and service fittings with LODs. **Done:** assemble three distinct blocks with flush joins; instance count rises without per-piece draw growth.\n- [ ] 18 Street and commerce kit. Make shutters, kiosks, stalls, furniture, food, vending machines, bins, signs, lamps, planters, markings, cables and traffic props. **Done:** stage a stocked 6 m shop and narrow street; signs legible, repeated props varied, aisle and camera clear.\n- [ ] 19 Night renderer. **Done:** compare NC street, roof and interior to env-01/02/03/07 for layering, depth, exposure and silhouettes; toggle bloom, LOD, fog and shadow quality without hiding hero or path. Capture"}
+{"t":1797964860191,"type":"request","turn":2}
+{"t":1797964873038,"type":"reasoning_summary","d":"**Checking story brief**"}
+{"t":1797964873046,"type":"call_start","name":"read_file","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb"}
+{"t":1797964873047,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"{\""}
+{"t":1797964873047,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"path"}
+{"t":1797964873183,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"\":\""}
+{"t":1797964873184,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"docs"}
+{"t":1797964873184,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"/"}
+{"t":1797964873184,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"BR"}
+{"t":1797964873184,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"IEF"}
+{"t":1797964873184,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":".md"}
+{"t":1797964873184,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac449b0f887d2b8a5e797a985d5eb","d":"\"}"}
+{"t":1797964873494,"type":"usage","session":"02b-budget-order","responseId":"resp_070630fca40cf3a5016b2ac43df66087d2ba7d709ad25b76cd","model":"gpt-6.3-astra","input":3881,"cachedInput":0,"output":61,"reasoning":37,"total":3942,"ms":13303,"estUsd":0.033488,"totals":{"calls":29,"input":263444,"cachedInput":224291,"output":12059,"reasoning":898,"total":275503,"modelMs":713070,"estUsd":0.8853004000000001}}
+{"t":1797964873497,"type":"result","name":"read_file","ok":true,"output":"# NEON DINO: RUN THE LOST CITY (owner's brief)\n\nA complete 3D adventure / endless runner / urban exploration / platforming game for desktop browsers, built with Blender, Three.js, TypeScript and WebGL. Third-person exploration plus fast dinosaur running, obstacle courses, collectibles, interactive locations and missions. It must feel like a complete indie game, not a Chrome dinosaur clone.\n\n## Character (identity must be preserved exactly; see references/dino-turnaround.png)\nOversized white rounded skull, large dark eye sockets, small sharp teeth, cute but mischievous expression, white mechanical body, dark articulated joints, small robotic arms, short mechanical legs, large feet, colourful geometric blocks on the body, bright yellow glowing chest display, segmented mechanical tail; cyan, blue, pink, purple and yellow parts. Recognisable from every angle. Never a normal dinosaur head or tail, never realistic or frightening. Personality: playful, curious, mischievous, energetic.\n\nModel in Blender as separate parts where useful: skull, back of skull, jaw, teeth, eye sockets, body, chest display, arms, joints, hands, legs, feet, tail segments, coloured blocks, mechanical details. Proper topology, bevels, clean UVs, PBR and emissive materials, textures, rig. Skull smooth and slightly ceramic; blocks glossy and vibrant; display emits bright yellow.\n\nAnimations: idle, walk, run, sprint, jump, double jump, slide, crouch, landing, falling, turning, celebration, collectible reaction, damage reaction, interaction, tail movement, look around. Natural tail; subtle secondary motion in head and jaw; blended in Three.js. It must not look like a rigid toy sliding along.\n\n## World: original neon cyberpunk city, dense, layered, narrow, vertical; no wide empty roads\n1. Neon Crossroads (start): neon signs, shop fronts, lamps, cables, billboards, food stalls, windows, rooftop detail, street markings, interactive objects. The dinosaur wakes in an abandoned little workshop and exits to the city. Teach movement here.\n2. Night Market: stalls, signs, lanterns, display windows, tables, chairs, vending machines, narrow paths, interactive stalls, believable interiors where practical, small animated objects.\n3. Back Alleys: pipes, AC units, fire escapes, signs, cables, metal doors, stairs, small shops, hidden doors, secret routes, collectibles, alternate routes and shortcuts.\n4. Vertical City: elevated walkways, bridges, rooftop paths, suspended platforms, stairs, billboards, towers; movement between heights.\n5. Old Town: small stores, traditional signs, narrow streets, old buildings, hanging decorations, markets, weathered walls, warm light, courtyards.\n6. Industrial Zone: darker; factories, pipes, metal walkways, machinery, conveyors, containers, signs, steam, warning lights, mechanical obstacles, running challenges, interactive mechanisms.\n7. Skyline (final): elevated rooftops over the whole city; skyscrapers, platforms, bridges, giant signs, distant flying vehicles, final challenge route. The most cinematic area.\n\n## Modes\nA. City exploration: walk, run, sprint, jump, double jump, slide, explore shops and alleys, cross bridges, climb designated routes, collect, talk to NPCs, find hidden areas and secret routes. Follow camera the player can rotate freely.\nB. Dino Run: three lanes, lane switching, jumping, sliding, dodging, rising difficulty, score, distance, combo, missions, high score, restart, pause. Obstacles: road barriers, boxes, moving platforms, traffic, construction, falling objects, laser gates, steam vents, mechanical barriers, gaps. Collectibles: energy cubes, battery fragments, neon tokens, special upgrades. Smooth, responsive, fair collision, clear telegraphs.\nC. Challenge missions, integrated in the exploration world: rooftop time trial, collect 30 energy cubes, no-hit run, obstacle course, reach a hidden rooftop, escape a conveyor system, find a secret neon workshop, vertical platforming.\n\n## Story\nThe dinosaur is a small experimental robot made in an underground workshop to maintain the city's power network. The central energy system fails and the city goes dark. It wakes with its chest display still glowing and learns the energy cores are scattered across the districts. It recovers them, meeting strange robots and finding forgotten workshops, abandoned markets and dangerous industrial zones. The city was not destroyed: its people disappeared into hidden parts of it, and the dinosaur uncovers why. The final goal is to restore the central power tower. Ending: signs, shops and transport come alive, and the dinosaur looks over the restored city from a rooftop. Charming and adventurous; short conversations, environmental clues, small cutscenes, discoveries.\n\n## NPCs and interactions\nSmall repair robot, floating delivery drone, shopkeeper robot, mysterious underground mechanic, little companion robot; each with its own look and personality. Talking, trading collectibles, receiving missions, unlocking routes, activating mechanisms, opening doors, repairing machines, discovering secrets. Shops unlock cosmetic accessories. Important locations have a reason to exist.\n\n## Systems\nPlayer controller, third-person camera, animation manager, physics and collision, runner controller, collectibles, score, combo, missions, quests, NPC interaction, shop, unlocks, save/load, audio, UI, loading, world streaming where useful. Modular TypeScript, not one source file.\n\n## Art direction\nStylised 3D: detailed geometry, strong silhouettes, colourful materials, glowing neon, rich lighting, atmospheric depth, good composition. Night palette: deep navy, dark purple, cyan, electric blue, magenta, neon green, warm orange, yellow, red. Emissive signs, windows and lights; fog and controlled bloom. Never so bright it is unreadable; gameplay surfaces and the character stay clearly visible.\n\n## Blender assets (real assets exported as GLB, modular with variation, Geometry Nodes where useful, hero assets individually made)\nCity: modula"}
+{"t":1797964873498,"type":"request","turn":3}
+{"t":1797964879674,"type":"reasoning_summary","d":"**Choosing top insertion point**"}
+{"t":1797964879698,"type":"call_start","name":"edit_file","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2"}
+{"t":1797964879699,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"{\""}
+{"t":1797964879699,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"path"}
+{"t":1797964879822,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\":\""}
+{"t":1797964879823,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"docs"}
+{"t":1797964879823,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"/"}
+{"t":1797964879823,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"PLAN"}
+{"t":1797964879823,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".md"}
+{"t":1797964879823,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\",\""}
+{"t":1797964879824,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"old"}
+{"t":1797964879824,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"_text"}
+{"t":1797964879824,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\":\""}
+{"t":1797964879824,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"Status"}
+{"t":1797964879825,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" at"}
+{"t":1797964879825,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hand"}
+{"t":1797964879825,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"off"}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":":"}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" design"}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" only"}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" `"}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"app"}
+{"t":1797964879826,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"/src"}
+{"t":1797964879827,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"/main"}
+{"t":1797964879829,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".ts"}
+{"t":1797964879829,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"`"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" `"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"app"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"/index"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".html"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"`"}
+{"t":1797964879830,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" are"}
+{"t":1797964879831,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" st"}
+{"t":1797964879832,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ubs"}
+{"t":1797964879832,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879832,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" No"}
+{"t":1797964879832,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" prototype"}
+{"t":1797964879832,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" or"}
+{"t":1797964879832,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" assets"}
+{"t":1797964879833,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" assumed"}
+{"t":1797964879833,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879833,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Work"}
+{"t":1797964879833,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" top"}
+{"t":1797964879833,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" to"}
+{"t":1797964879836,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" bottom"}
+{"t":1797964879836,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964879837,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" numbers"}
+{"t":1797964879837,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" are"}
+{"t":1797964879837,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" stable"}
+{"t":1797964879837,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hand"}
+{"t":1797964879837,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"off"}
+{"t":1797964879838,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" IDs"}
+{"t":1797964879838,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964879838,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" not"}
+{"t":1797964879839,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" estimates"}
+{"t":1797964879839,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Read"}
+{"t":1797964879840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" BR"}
+{"t":1797964879840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"IEF"}
+{"t":1797964879840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964879840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ARCH"}
+{"t":1797964879840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ITE"}
+{"t":1797964879841,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"CT"}
+{"t":1797964879841,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"URE"}
+{"t":1797964879841,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964879843,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" WORLD"}
+{"t":1797964879843,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" first"}
+{"t":1797964879844,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879844,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Re"}
+{"t":1797964879844,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"open"}
+{"t":1797964879844,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964879844,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" relevant"}
+{"t":1797964879845,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" references"}
+{"t":1797964879845,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964879845,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" especially"}
+{"t":1797964879846,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964879846,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" turnaround"}
+{"t":1797964879846,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" for"}
+{"t":1797964879846,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" every"}
+{"t":1797964879846,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hero"}
+{"t":1797964879847,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" pass"}
+{"t":1797964879847,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\",\""}
+{"t":1797964879848,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"new"}
+{"t":1797964879848,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"_text"}
+{"t":1797964879848,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\":\""}
+{"t":1797964879849,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"Design"}
+{"t":1797964879849,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" only"}
+{"t":1797964879849,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964879849,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" app"}
+{"t":1797964879849,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" entry"}
+{"t":1797964879850,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" points"}
+{"t":1797964879850,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" are"}
+{"t":1797964879851,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" st"}
+{"t":1797964879851,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ubs"}
+{"t":1797964879851,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879851,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Read"}
+{"t":1797964879851,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" BR"}
+{"t":1797964879851,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"IEF"}
+{"t":1797964879852,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964879852,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ARCH"}
+{"t":1797964879852,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ITE"}
+{"t":1797964879856,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"CT"}
+{"t":1797964879856,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"URE"}
+{"t":1797964879856,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964879857,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" WORLD"}
+{"t":1797964879871,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" first"}
+{"t":1797964879872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Re"}
+{"t":1797964879872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"open"}
+{"t":1797964879872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964879872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" relevant"}
+{"t":1797964879873,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" references"}
+{"t":1797964879873,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964879873,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" especially"}
+{"t":1797964879973,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964879973,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" turnaround"}
+{"t":1797964879973,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" for"}
+{"t":1797964879973,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" every"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hero"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" pass"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"##"}
+{"t":1797964879974,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" First"}
+{"t":1797964879975,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" playable"}
+{"t":1797964879975,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964879975,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" $"}
+{"t":1797964879975,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"25"}
+{"t":1797964879975,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" API"}
+{"t":1797964879975,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" cap"}
+{"t":1797964879976,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964879976,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964879976,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"R"}
+{"t":1797964879976,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ough"}
+{"t":1797964879976,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" targets"}
+{"t":1797964879976,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":":"}
+{"t":1797964879977,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964879977,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964879977,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"22"}
+{"t":1797964879977,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" for"}
+{"t":1797964879978,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964879978,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"1"}
+{"t":1797964879978,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"–"}
+{"t":1797964879978,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"P"}
+{"t":1797964879980,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"6"}
+{"t":1797964879980,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" +"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" $"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"3"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" reserve"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" for"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" overr"}
+{"t":1797964879981,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"uns"}
+{"t":1797964879982,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964879982,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" fixes"}
+{"t":1797964879985,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964879985,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Track"}
+{"t":1797964880002,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" actual"}
+{"t":1797964880003,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" spend"}
+{"t":1797964880003,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" after"}
+{"t":1797964880166,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" each"}
+{"t":1797964880167,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" task"}
+{"t":1797964880167,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964880167,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Stop"}
+{"t":1797964880168,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" at"}
+{"t":1797964880168,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964880168,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" cap"}
+{"t":1797964880168,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" or"}
+{"t":1797964880242,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" after"}
+{"t":1797964880243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964880243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"6"}
+{"t":1797964880243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964880350,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" whichever"}
+{"t":1797964880351,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" comes"}
+{"t":1797964880351,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" first"}
+{"t":1797964880351,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964880352,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Apply"}
+{"t":1797964880664,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964880664,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" gates"}
+{"t":1797964880665,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" below"}
+{"t":1797964880665,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" only"}
+{"t":1797964880665,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" to"}
+{"t":1797964880665,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964880666,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" slice"}
+{"t":1797964880666,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" in"}
+{"t":1797964880748,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" scope"}
+{"t":1797964880749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964880749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964880750,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964880750,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-"}
+{"t":1797964880750,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ["}
+{"t":1797964880750,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ]"}
+{"t":1797964880750,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964880751,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"1"}
+{"t":1797964880751,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964880751,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964880751,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"5"}
+{"t":1797964880955,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964880955,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Dinosaur"}
+{"t":1797964880955,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964880956,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964880956,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Model"}
+{"t":1797964880957,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964880957,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" rig"}
+{"t":1797964880957,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964881006,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" turnaround"}
+{"t":1797964881007,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hero"}
+{"t":1797964881007,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" in"}
+{"t":1797964881007,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Blender"}
+{"t":1797964881007,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":":"}
+{"t":1797964881142,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ceramic"}
+{"t":1797964881142,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" skull"}
+{"t":1797964881142,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964881143,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" dark"}
+{"t":1797964881143,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" sockets"}
+{"t":1797964881143,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964881144,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" tooth"}
+{"t":1797964881225,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"y"}
+{"t":1797964881225,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" grin"}
+{"t":1797964881226,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964881226,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" colourful"}
+{"t":1797964881469,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" blocks"}
+{"t":1797964881469,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964881470,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" glowing"}
+{"t":1797964881470,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" chest"}
+{"t":1797964881470,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964881471,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" segmented"}
+{"t":1797964881471,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" tail"}
+{"t":1797964881471,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964881472,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Export"}
+{"t":1797964881472,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" GL"}
+{"t":1797964881472,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"B"}
+{"t":1797964881473,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964881482,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" inspect"}
+{"t":1797964881524,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" all"}
+{"t":1797964881524,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" four"}
+{"t":1797964881548,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" views"}
+{"t":1797964881747,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964881747,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964881748,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-"}
+{"t":1797964881748,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ["}
+{"t":1797964881748,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ]"}
+{"t":1797964881749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964881749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"2"}
+{"t":1797964881749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964881749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964881749,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"4"}
+{"t":1797964881779,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964881780,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Play"}
+{"t":1797964881820,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"able"}
+{"t":1797964881821,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" movement"}
+{"t":1797964882021,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964882022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964882022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Boot"}
+{"t":1797964882022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Three"}
+{"t":1797964882022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".js"}
+{"t":1797964882022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"/R"}
+{"t":1797964882022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ap"}
+{"t":1797964882023,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ier"}
+{"t":1797964882023,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" with"}
+{"t":1797964882284,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" a"}
+{"t":1797964882285,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" follow"}
+{"t":1797964882285,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" camera"}
+{"t":1797964882285,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964882285,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Blend"}
+{"t":1797964882286,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" idle"}
+{"t":1797964882286,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964882287,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" walk"}
+{"t":1797964882287,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964882328,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" run"}
+{"t":1797964882328,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964882328,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" jump"}
+{"t":1797964882328,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964882328,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" fall"}
+{"t":1797964882383,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964882384,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" land"}
+{"t":1797964882384,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964882384,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" slide"}
+{"t":1797964882384,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" with"}
+{"t":1797964882472,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" tail"}
+{"t":1797964882473,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" motion"}
+{"t":1797964882473,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964882473,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Check"}
+{"t":1797964882545,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" foot"}
+{"t":1797964882545,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" contact"}
+{"t":1797964882545,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964882546,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" responsive"}
+{"t":1797964882868,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" controls"}
+{"t":1797964882869,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" in"}
+{"t":1797964882869,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Chrome"}
+{"t":1797964882869,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964882870,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964882870,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-"}
+{"t":1797964882870,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ["}
+{"t":1797964882870,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ]"}
+{"t":1797964882871,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964882871,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"3"}
+{"t":1797964882871,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964882872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964882872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"4"}
+{"t":1797964882872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964882872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Neon"}
+{"t":1797964882872,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Cross"}
+{"t":1797964882943,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"roads"}
+{"t":1797964882944,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964882944,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964882945,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Build"}
+{"t":1797964882985,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" one"}
+{"t":1797964882986,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" walk"}
+{"t":1797964883019,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"able"}
+{"t":1797964883020,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" loop"}
+{"t":1797964883100,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" from"}
+{"t":1797964883101,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964883101,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" workshop"}
+{"t":1797964883101,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" past"}
+{"t":1797964883119,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" glowing"}
+{"t":1797964883139,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" shops"}
+{"t":1797964883274,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964883278,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" a"}
+{"t":1797964883289,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" food"}
+{"t":1797964883290,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" stall"}
+{"t":1797964883290,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" to"}
+{"t":1797964883295,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964883337,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Dino"}
+{"t":1797964883446,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Run"}
+{"t":1797964883447,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" kiosk"}
+{"t":1797964883447,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964883447,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Layer"}
+{"t":1797964883448,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" signs"}
+{"t":1797964883449,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964883449,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" cables"}
+{"t":1797964883449,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964883522,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" rooftop"}
+{"t":1797964883523,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" silhouettes"}
+{"t":1797964883523,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964883523,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" keep"}
+{"t":1797964883597,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964883597,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" path"}
+{"t":1797964883727,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964883911,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hero"}
+{"t":1797964883911,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" readable"}
+{"t":1797964883912,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964883914,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964883914,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-"}
+{"t":1797964883914,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ["}
+{"t":1797964883914,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ]"}
+{"t":1797964883914,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964883915,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"4"}
+{"t":1797964883915,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964883915,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964883915,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"5"}
+{"t":1797964883916,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964883916,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Dino"}
+{"t":1797964883916,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Run"}
+{"t":1797964883916,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964884025,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964884026,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Re"}
+{"t":1797964884026,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"use"}
+{"t":1797964884026,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964884026,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" street"}
+{"t":1797964884026,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" kit"}
+{"t":1797964884133,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" for"}
+{"t":1797964884134,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" an"}
+{"t":1797964884252,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" endless"}
+{"t":1797964884252,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" three"}
+{"t":1797964884253,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-l"}
+{"t":1797964884253,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"ane"}
+{"t":1797964884253,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" chase"}
+{"t":1797964884373,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964884375,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Switch"}
+{"t":1797964884376,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" lanes"}
+{"t":1797964884376,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964884376,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" jump"}
+{"t":1797964884376,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" barriers"}
+{"t":1797964884376,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964884377,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" slide"}
+{"t":1797964884512,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" under"}
+{"t":1797964884512,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" gates"}
+{"t":1797964884513,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964884513,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" collect"}
+{"t":1797964884514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" cubes"}
+{"t":1797964884514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964884514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Show"}
+{"t":1797964884638,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" distance"}
+{"t":1797964884639,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964884639,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" score"}
+{"t":1797964884640,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964884640,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" support"}
+{"t":1797964884763,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" pause"}
+{"t":1797964884764,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964884764,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" crash"}
+{"t":1797964884942,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964884943,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" retry"}
+{"t":1797964884946,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964884946,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" return"}
+{"t":1797964884946,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" to"}
+{"t":1797964884946,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" kiosk"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ["}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ]"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964884947,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"5"}
+{"t":1797964884948,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964884948,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964885022,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"1"}
+{"t":1797964885023,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964885027,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Story"}
+{"t":1797964885164,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" opening"}
+{"t":1797964885165,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964885166,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964885166,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Wake"}
+{"t":1797964885303,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" in"}
+{"t":1797964885303,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964885304,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" dark"}
+{"t":1797964885304,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" workshop"}
+{"t":1797964885304,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964885442,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" A"}
+{"t":1797964885442,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" chest"}
+{"t":1797964885442,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" flick"}
+{"t":1797964885562,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"er"}
+{"t":1797964885563,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964885563,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" short"}
+{"t":1797964885718,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" message"}
+{"t":1797964885839,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" reveal"}
+{"t":1797964885839,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964885840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" blackout"}
+{"t":1797964885840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964885840,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" scattered"}
+{"t":1797964885841,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" cores"}
+{"t":1797964885841,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964885841,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Teach"}
+{"t":1797964885962,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" movement"}
+{"t":1797964885962,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" on"}
+{"t":1797964886091,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964886092,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" way"}
+{"t":1797964886092,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" to"}
+{"t":1797964886239,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964886240,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" kiosk"}
+{"t":1797964886240,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964886240,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964886241,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-"}
+{"t":1797964886241,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ["}
+{"t":1797964886241,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" ]"}
+{"t":1797964886242,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" P"}
+{"t":1797964886242,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"6"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" **"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"$"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"3"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Polish"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964886243,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" verify"}
+{"t":1797964886370,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964886371,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"**"}
+{"t":1797964886371,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Add"}
+{"t":1797964886372,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" title"}
+{"t":1797964886372,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964886372,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" prompts"}
+{"t":1797964886373,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964886373,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" sound"}
+{"t":1797964886512,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" cues"}
+{"t":1797964886512,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964886513,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" results"}
+{"t":1797964886514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964886514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Tune"}
+{"t":1797964886514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" camera"}
+{"t":1797964886514,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964886639,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" hazard"}
+{"t":1797964886640,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" timing"}
+{"t":1797964886640,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964886640,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Play"}
+{"t":1797964886791,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" from"}
+{"t":1797964886791,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" wake"}
+{"t":1797964886791,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"-up"}
+{"t":1797964886791,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" through"}
+{"t":1797964886792,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" a"}
+{"t":1797964886904,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" crash"}
+{"t":1797964887028,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964887029,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" retry"}
+{"t":1797964887029,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964887029,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" return"}
+{"t":1797964887030,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964887030,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" inspect"}
+{"t":1797964887159,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" captures"}
+{"t":1797964887160,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964887160,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" run"}
+{"t":1797964887161,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" type"}
+{"t":1797964887161,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"check"}
+{"t":1797964887161,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":","}
+{"t":1797964887162,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" tests"}
+{"t":1797964887162,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964887263,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" build"}
+{"t":1797964887264,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\\"}
+{"t":1797964887393,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"n"}
+{"t":1797964887394,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964887394,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"##"}
+{"t":1797964887531,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Later"}
+{"t":1797964887531,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" expansions"}
+{"t":1797964887531,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" —"}
+{"t":1797964887531,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" only"}
+{"t":1797964887532,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" after"}
+{"t":1797964887532,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" a"}
+{"t":1797964887666,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" budget"}
+{"t":1797964887667,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" increase"}
+{"t":1797964887667,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964887667,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"\\n"}
+{"t":1797964887668,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"Keep"}
+{"t":1797964887779,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" IDs"}
+{"t":1797964887925,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" "}
+{"t":1797964887928,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"01"}
+{"t":1797964887928,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"–"}
+{"t":1797964887930,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"45"}
+{"t":1797964887930,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" and"}
+{"t":1797964887930,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" their"}
+{"t":1797964887931,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" full"}
+{"t":1797964887931,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" acceptance"}
+{"t":1797964887931,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" checks"}
+{"t":1797964887931,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"."}
+{"t":1797964888224,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" Extend"}
+{"t":1797964888224,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" the"}
+{"t":1797964888225,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" playable"}
+{"t":1797964888225,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" work"}
+{"t":1797964888316,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" rather"}
+{"t":1797964888317,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" than"}
+{"t":1797964888317,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" rebuilding"}
+{"t":1797964888318,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" it"}
+{"t":1797964888318,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":";"}
+{"t":1797964888318,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" partial"}
+{"t":1797964888438,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" coverage"}
+{"t":1797964888589,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" does"}
+{"t":1797964888590,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" not"}
+{"t":1797964888590,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" close"}
+{"t":1797964888718,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" a"}
+{"t":1797964888719,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":" task"}
+{"t":1797964888719,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":".\""}
+{"t":1797964888720,"type":"call_args","item":"fc_070630fca40cf3a5016b2ac450547887d2a7769e48656192f2","d":"}"}
+{"t":1797964888816,"type":"usage","session":"02b-budget-order","responseId":"resp_070630fca40cf3a5016b2ac44baa4487d2ad7efa72a4f1d0f5","model":"gpt-6.3-astra","input":5436,"cachedInput":3581,"output":570,"reasoning":15,"total":6006,"ms":15318,"estUsd":0.0390724,"totals":{"calls":30,"input":268880,"cachedInput":227872,"output":12629,"reasoning":913,"total":281509,"modelMs":728388,"estUsd":0.9243728000000001}}
+{"t":1797964888818,"type":"result","name":"edit_file","ok":true,"output":"Edited docs/PLAN.md"}
+{"t":1797964888819,"type":"request","turn":4}
+{"t":1797964894868,"type":"reasoning_summary","d":"**Verifying targeted rules**"}
+{"t":1797964894876,"type":"text","d":"Updated"}
+{"t":1797964895022,"type":"text","d":" only"}
+{"t":1797964895023,"type":"text","d":" `"}
+{"t":1797964895023,"type":"text","d":"docs"}
+{"t":1797964895023,"type":"text","d":"/"}
+{"t":1797964895024,"type":"text","d":"PLAN"}
+{"t":1797964895024,"type":"text","d":".md"}
+{"t":1797964895024,"type":"text","d":"`."}
+{"t":1797964895024,"type":"text","d":" The"}
+{"t":1797964895024,"type":"text","d":" first"}
+{"t":1797964895025,"type":"text","d":" playable"}
+{"t":1797964895025,"type":"text","d":" milestone"}
+{"t":1797964895026,"type":"text","d":" now"}
+{"t":1797964895026,"type":"text","d":" has"}
+{"t":1797964895026,"type":"text","d":" six"}
+{"t":1797964895026,"type":"text","d":" tasks"}
+{"t":1797964895026,"type":"text","d":":\n\n"}
+{"t":1797964895027,"type":"text","d":"|"}
+{"t":1797964895027,"type":"text","d":" Task"}
+{"t":1797964895027,"type":"text","d":" |"}
+{"t":1797964895028,"type":"text","d":" Estimated"}
+{"t":1797964895028,"type":"text","d":" API"}
+{"t":1797964895028,"type":"text","d":" cost"}
+{"t":1797964895028,"type":"text","d":" |\n"}
+{"t":1797964895029,"type":"text","d":"|"}
+{"t":1797964895029,"type":"text","d":"---"}
+{"t":1797964895029,"type":"text","d":"|"}
+{"t":1797964895029,"type":"text","d":"---"}
+{"t":1797964895033,"type":"text","d":":"}
+{"t":1797964895035,"type":"text","d":"|\n"}
+{"t":1797964895036,"type":"text","d":"|"}
+{"t":1797964895036,"type":"text","d":" Dinosaur"}
+{"t":1797964895037,"type":"text","d":" model"}
+{"t":1797964895037,"type":"text","d":" and"}
+{"t":1797964895037,"type":"text","d":" rig"}
+{"t":1797964895038,"type":"text","d":" |"}
+{"t":1797964895038,"type":"text","d":" $"}
+{"t":1797964895038,"type":"text","d":"5"}
+{"t":1797964895041,"type":"text","d":" |\n"}
+{"t":1797964895042,"type":"text","d":"|"}
+{"t":1797964895042,"type":"text","d":" Core"}
+{"t":1797964895042,"type":"text","d":" animations"}
+{"t":1797964895042,"type":"text","d":" and"}
+{"t":1797964895043,"type":"text","d":" movement"}
+{"t":1797964895043,"type":"text","d":" |"}
+{"t":1797964895043,"type":"text","d":" $"}
+{"t":1797964895043,"type":"text","d":"4"}
+{"t":1797964895049,"type":"text","d":" |\n"}
+{"t":1797964895050,"type":"text","d":"|"}
+{"t":1797964895050,"type":"text","d":" Neon"}
+{"t":1797964895050,"type":"text","d":" Cross"}
+{"t":1797964895051,"type":"text","d":"roads"}
+{"t":1797964895051,"type":"text","d":" |"}
+{"t":1797964895051,"type":"text","d":" $"}
+{"t":1797964895051,"type":"text","d":"4"}
+{"t":1797964895052,"type":"text","d":" |\n"}
+{"t":1797964895061,"type":"text","d":"|"}
+{"t":1797964895061,"type":"text","d":" Dino"}
+{"t":1797964895062,"type":"text","d":" Run"}
+{"t":1797964895062,"type":"text","d":" |"}
+{"t":1797964895062,"type":"text","d":" $"}
+{"t":1797964895062,"type":"text","d":"5"}
+{"t":1797964895062,"type":"text","d":" |\n"}
+{"t":1797964895062,"type":"text","d":"|"}
+{"t":1797964895063,"type":"text","d":" Short"}
+{"t":1797964895063,"type":"text","d":" story"}
+{"t":1797964895065,"type":"text","d":" opening"}
+{"t":1797964895066,"type":"text","d":" |"}
+{"t":1797964895066,"type":"text","d":" $"}
+{"t":1797964895066,"type":"text","d":"1"}
+{"t":1797964895067,"type":"text","d":" |\n"}
+{"t":1797964895067,"type":"text","d":"|"}
+{"t":1797964895067,"type":"text","d":" Polish"}
+{"t":1797964895067,"type":"text","d":" and"}
+{"t":1797964895068,"type":"text","d":" play"}
+{"t":1797964895073,"type":"text","d":"testing"}
+{"t":1797964895073,"type":"text","d":" |"}
+{"t":1797964895074,"type":"text","d":" $"}
+{"t":1797964895074,"type":"text","d":"3"}
+{"t":1797964895074,"type":"text","d":" |\n"}
+{"t":1797964895075,"type":"text","d":"|"}
+{"t":1797964895075,"type":"text","d":" Cont"}
+{"t":1797964895075,"type":"text","d":"ing"}
+{"t":1797964895075,"type":"text","d":"ency"}
+{"t":1797964895081,"type":"text","d":" reserve"}
+{"t":1797964895081,"type":"text","d":" |"}
+{"t":1797964895082,"type":"text","d":" $"}
+{"t":1797964895082,"type":"text","d":"3"}
+{"t":1797964895082,"type":"text","d":" |\n"}
+{"t":1797964895083,"type":"text","d":"|"}
+{"t":1797964895083,"type":"text","d":" **"}
+{"t":1797964895083,"type":"text","d":"Total"}
+{"t":1797964895084,"type":"text","d":"**"}
+{"t":1797964895084,"type":"text","d":" |"}
+{"t":1797964895090,"type":"text","d":" **"}
+{"t":1797964895091,"type":"text","d":"$"}
+{"t":1797964895091,"type":"text","d":"25"}
+{"t":1797964895091,"type":"text","d":"**"}
+{"t":1797964895092,"type":"text","d":" |\n\n"}
+{"t":1797964895092,"type":"text","d":"The"}
+{"t":1797964895159,"type":"text","d":" full"}
+{"t":1797964895160,"type":"text","d":" original"}
+{"t":1797964895160,"type":"text","d":" vision"}
+{"t":1797964895160,"type":"text","d":" remains"}
+{"t":1797964895160,"type":"text","d":" intact"}
+{"t":1797964895161,"type":"text","d":" as"}
+{"t":1797964895161,"type":"text","d":" later"}
+{"t":1797964895161,"type":"text","d":" expansions"}
+{"t":1797964895161,"type":"text","d":","}
+{"t":1797964895163,"type":"text","d":" pending"}
+{"t":1797964895164,"type":"text","d":" a"}
+{"t":1797964895164,"type":"text","d":" budget"}
+{"t":1797964895164,"type":"text","d":" increase"}
+{"t":1797964895165,"type":"text","d":"."}
+{"t":1797964895165,"type":"text","d":" The"}
+{"t":1797964895165,"type":"text","d":" plan"}
+{"t":1797964895166,"type":"text","d":" explicitly"}
+{"t":1797964895166,"type":"text","d":" instruct"}
+{"t":1797964895173,"type":"text","d":"s"}
+{"t":1797964895173,"type":"text","d":" development"}
+{"t":1797964895174,"type":"text","d":" to"}
+{"t":1797964895174,"type":"text","d":" stop"}
+{"t":1797964895174,"type":"text","d":" at"}
+{"t":1797964895174,"type":"text","d":" the"}
+{"t":1797964895175,"type":"text","d":" spending"}
+{"t":1797964895175,"type":"text","d":" cap"}
+{"t":1797964895175,"type":"text","d":"."}
+{"t":1797964895219,"type":"usage","session":"02b-budget-order","responseId":"resp_070630fca40cf3a5016b2ac45a9a8c87d2884690feaf5db49a","model":"gpt-6.3-astra","input":6022,"cachedInput":5136,"output":151,"reasoning":18,"total":6173,"ms":6400,"estUsd":0.0151824,"totals":{"calls":31,"input":274902,"cachedInput":233008,"output":12780,"reasoning":931,"total":287682,"modelMs":734788,"estUsd":0.9395552000000001}}
+{"t":1797964895221,"type":"task_end","finished":true}

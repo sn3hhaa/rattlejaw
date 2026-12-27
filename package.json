@@ -1,0 +1,41 @@
+{
+  "name": "rattlejaw",
+  "version": "1.0.0",
+  "description": "A 3D browser game about a skull-faced dino in a blacked-out neon city, built by GPT-6.3 Astra through GMI Cloud.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "typecheck:tools": "tsc -p tsconfig.tools.json",
+    "test": "vitest run --root app --passWithNoTests",
+    "preview": "vite preview",
+    "panel": "tsx tools/orchestration/panel.ts",
+    "astra": "tsx tools/orchestration/cli.ts",
+    "verify:setup": "tsx tools/verification/verify-setup.ts",
+    "studio": "tsx tools/capture/studio.ts"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "openai": "^7.80.0",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://sn3hhaa.github.io/rattlejaw/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sn3hhaa/rattlejaw.git"
+  }
+}

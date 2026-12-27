@@ -1,0 +1,3 @@
+You ran out of steps mid-pass; continue the same task. Your latest skull edits have not been rendered yet. The live Blender was restarted, and its view now follows the model whenever you call `neon_step()`.
+
+The likeness is already strong. Finish what you listed, check it against the turnaround (including the right and three-quarter views, which do not exist yet), then save `blender/projects/dino.blend`, export the GLB and confirm it loads in Three.js. The project cap is $25 in total and about $2.80 is used, so aim to finish this within roughly $3. End with a short summary of anything unfinished.

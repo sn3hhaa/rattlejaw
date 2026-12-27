@@ -1,0 +1,9 @@
+The operator stopped your last round between steps so that this change of direction arrives before you spend more. Your last action may have been applied to disk without its result reaching you, so check the files before relying on them.
+
+The owner saw your first street renders. The colours, composition and density work, but it looks too low-poly and toy-like: they want it a bit more realistic. Use `references/env-05.jpg` (the 24/7 shop street) and `references/env-08.jpg` (the green neon alley) as the target for materials and light. It should stay the same colourful neon city, and the approved dinosaur must still belong in it, so aim for believable and grounded, not photographic.
+
+What reads as toy-like now: flat single-colour surfaces, thick simplified shapes, large hard facets (the tree especially), clean plastic-looking walls and road, and evenly glowing windows. Think about real materials with texture and wear, a wet reflective road, finer construction detail at believable sizes, windows with depth and something behind them, and light that falls off and pools. How you get there is your decision, within the real-time budgets; bake or tile textures where that pays off, and make sure the look survives GLB export and Three.js rather than depending on Blender's renderer.
+
+Also fix: overlapping or illegible sign lettering (SHELTER SERVICE, TEA), and energy cubes that burn out to white.
+
+Upgrade the shared materials and the most visible pieces first. Rerender the same two views, plus one close-up of a shopfront at the player's height, compare them with the two references, and improve what still looks like a toy. Update `docs/CITY_KIT.md` and the art rules in `docs/WORLD.md` so later sessions keep this look. The rules about shared files from your first message still apply otherwise. Aim for about $3.

@@ -1,0 +1,9 @@
+// Hand cut sign alphabet. Coordinates are on a 10 by 14 work grid.
+const ink:Record<string,string>={
+ A:'M0 14L2 0H9L11 14H7L6.8 11H4L3.8 14ZM4 8H6.5L5 3Z',B:'M0 0H8L10 2V6L8 7L10 8V12L8 14H0ZM4 3V6H6V3ZM4 8V11H6V8Z',C:'M10 0V4H4V10H10V14H2L0 12V2L2 0Z',D:'M0 0H7L10 3V11L7 14H0ZM4 3V11H6V3Z',E:'M0 0H10V3H4V5H9V8H4V11H10V14H0Z',F:'M0 0H10V4H4V6H9V9H4V14H0Z',G:'M10 0V3H4V11H6V8H5V6H10V14H2L0 12V2L2 0Z',H:'M0 0H4V5H6V0H10V14H6V9H4V14H0Z',I:'M1 0H9V3H7V11H9V14H1V11H3V3H1Z',J:'M2 0H10V11L7 14H1L0 8H4V10H6V4H2Z',K:'M0 0H4V5L7 0H11L7 7L11 14H6L4 9V14H0Z',L:'M0 0H4V10H10L9 14H0Z',M:'M0 14V0H4L5.5 5L7 0H11V14H7.6V7L5.5 11L3.4 7V14Z',N:'M0 14V0H4L7 7V0H10V14H6L3 7V14Z',O:'M2 0H9L11 2V12L9 14H2L0 12V2ZM4 3V11H7V3Z',P:'M0 0H8L10 2V8L8 10H4V14H0ZM4 3V7H6V3Z',R:'M0 0H8L10 2V7L8 8L11 14H6L4 9V14H0ZM4 3V6H6V3Z',S:'M10 0V3H4V5L10 7V12L8 14H0V11H6V9L0 7V2L2 0Z',T:'M0 0H11V4H7V14H3V4H0Z',U:'M0 0H4V10H6V0H10V12L8 14H2L0 12Z',V:'M0 0H4L5.4 10L7 0H11L8 14H3Z',W:'M0 0H4L4.4 8L6 4L8 8L8.5 0H12L11 14H7L6 10L5 14H1Z',Y:'M0 0H4L6 5L8 0H12L8 9V14H4V9Z'}
+export function lettering(text:string,logo=false){
+ const chars=[...text.toUpperCase()].map((k,i)=>`<path transform="translate(${i*12},${logo?[0,1,-.6,.4,-.4,1,0,-.5,0][i]:0}) rotate(${logo?[-5,-1,-4,3,-3,3,-5,4,5][i]:0} 5 7)" d="${ink[k]||''}"/>`).join('')
+ const teeth=logo?'<path d="M4 13L6 19L9 13M14 13L16 16L19 13M89 13L92 16L94 13M99 13L101 19L105 13"/>':''
+ const art=teeth+chars
+ return `<svg role="img" aria-label="${text}" viewBox="-3 -3 ${text.length*12+6} ${logo?28:22}" fill-rule="evenodd" stroke-linejoin="round"><g stroke="#100c25" stroke-width="3" fill="#100c25">${art}</g><g transform="translate(0 1.3)" fill="#ff4166">${art}</g><g fill="currentColor">${art}</g>${logo?'<path class="bite" stroke="#100c25" stroke-width="1.4" fill="#ff4764" d="M7 20L31 17L34 19L38 16L42 19L48 15L51 18L79 17L82 19L85 17L100 20L58 23L21 22Z"/>':''}</svg>`
+}

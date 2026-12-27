@@ -1,0 +1,22 @@
+const START=`function*(){yield* play()}`
+// The run before a mid-game shot is really played: power relay switched on by pressing E beside it.
+const POWER=`function*(){yield* play();put(17,4.02,-9.2);yield* hold(20);yield* tap('KeyE');yield* hold(40);yield* tap('KeyE');yield* hold(30)}`
+const LIFT=`function*(){yield* play();put(17,4.02,-9.2);yield* hold(20);yield* tap('KeyE');yield* hold(40);yield* tap('KeyE');yield* hold(30);put(0,.02,-41.6);yield* hold(30);yield* tap('KeyE');yield* hold(420)}`
+export const SHOTS={
+ title:{n:330,hud:true},
+ city:{n:480,setup:POWER,cam:`(p,f)=>{const t=ease(f/480);return [mix([-46,40,46],[-8,17,30],t),mix([20,20,-48],[4,3,-14],t),52]}`},
+ walk:{n:420,setup:START,act:`function*(){yield* hold(20);yield* go(0,10.8,{run:false,keep:true,near:.3});yield* go(0,-18,{keep:true})}`,cam:`(p,f)=>{const t=ease(f/420);return [[p.x+1.9-3.0*t,p.y+.75+.35*t,p.z-3.6+.6*t],[p.x,p.y+.95,p.z],44]}`},
+ grid:{n:156,setup:`function*(){yield* play();put(0,.02,31);yield* hold(20)}`,act:`function*(){yield* go(0,10,{keep:true})}`,cam:`(p,f)=>[[p.x+3.4,.55,Math.min(p.z,24)-1.6],[p.x,p.y+.9,p.z-.7],50]`},
+ market:{n:420,setup:POWER.replace(/put\(17[^]*$/,m=>m.slice(0,-1)+`;put(-9,.02,0);yield* hold(20)}`),act:`function*(){yield* go(-52,0,{keep:true})}`,cam:`(p,f)=>[[p.x+4.6-1.2*ease(f/420),p.y+1.55,p.z+.9*Math.sin(f*.008)],[p.x-2,p.y+1.0,p.z],58]`},
+ over:{n:300,hud:true,setup:`function*(){yield* play();put(0,.02,-22.5);city.run.hp=1;orbit.yaw=0;while(city.run.ticks%300!==196)yield}`,act:`function*(){yield* go(0,-29,{nojump:true});yield* hold(400)}`},
+ power:{n:516,setup:`function*(){yield* play();put(1,.02,-5.4);orbit.yaw=-1.57;yield* hold(30)}`,act:`function*(){yield* go(17,-5.4,{nojump:true,keep:true});yield* go(17,-9.0,{near:.6,nojump:true});yield* hold(12);yield* tap('KeyE');yield* hold(600)}`},
+ lift:{n:276,setup:POWER.slice(0,-1)+`;put(0,.02,-41.7);orbit.yaw=2.6;yield* hold(20);yield* tap('KeyE')}`,act:`function*(){yield* hold(500)}`,cam:`(p,f)=>{const t=ease(f/276);return [[p.x+2.5-1.2*t,p.y+1.75,p.z-1.75],[p.x-.5*t,p.y+1.0-.55*t,p.z+1.2],66]}`},
+ moon:{n:390,setup:LIFT,act:`function*(){yield* hold(400)}`,cam:`(p,f)=>{const t=ease(f/390);return [mix([p.x+1.5,p.y+.5,p.z-2.9],[p.x-1.6,p.y+.75,p.z-5.4],t),[p.x,p.y+1.25+.3*t,p.z],mix([40],[48],t)[0]]}`},
+ launch:{n:204,setup:LIFT,act:`function*(){yield* hold(24);yield* tap('Space');K('Space',true);yield* hold(260)}`,cam:`(p,f)=>[[p.x+6.4,Math.max(p.y,38)+1.7,p.z+3.5],[p.x,p.y+.8,p.z+1],52]`},
+ glide:{n:600,setup:LIFT.slice(0,-1)+`;yield* tap('Space');yield* hold(70)}`,act:`function*(){yield* hold(110);K('KeyD',true);yield* hold(9);K('KeyD',false);yield* hold(50);K('KeyA',true);yield* hold(18);K('KeyA',false);yield* hold(50);K('KeyD',true);yield* hold(9);K('KeyD',false);while(!motor.grounded)yield;K('KeyW',true);yield* hold(110);K('KeyW',false);yield* hold(400)}`},
+ front:{n:252,setup:LIFT.slice(0,-1)+`;yield* tap('Space');yield* hold(120)}`,act:`function*(){yield* hold(400)}`,cam:`(p,f)=>[[p.x+2.6-3.8*ease(f/300),p.y+.9,p.z+4.8],[p.x,p.y+.7,p.z],56]`},
+ win:{n:330,hud:true,setup:`function*(){yield* play();yield* go(0,29.8);yield* tap('Space');yield* hold(60);yield* go(0,0);yield* go(-33.5,0);yield* go(-1,0);yield* go(-.5,-5.4,{nojump:true});yield* go(17,-5.4,{nojump:true});yield* go(17,-9.4,{near:.6,nojump:true});yield* tap('KeyE');yield* hold(40);yield* tap('KeyE');yield* hold(20);yield* go(17,-5.4,{nojump:true});yield* go(-.5,-5.4,{nojump:true});yield* go(0,-25.6);while(city.run.ticks%300>40)yield;yield* go(0,-41.6,{nojump:true});yield* tap('KeyE');yield* hold(400)}`,act:`function*(){yield* go(0,-47.8,{run:false,nojump:true,near:.3});yield* hold(400)}`},
+ canal:{n:330,setup:POWER.slice(0,-1)+`;put(-30,-3.98,39);orbit.yaw=-1.57;yield* hold(25)}`,act:`function*(){yield* go(24,39,{keep:true})}`,cam:`(p,f)=>[[p.x+4.3-1.4*ease(f/330),p.y+1.15,p.z+1.3-2.4*ease(f/330)],[p.x,p.y+1.0,p.z],54]`},
+ oldtown:{n:330,setup:POWER.slice(0,-1)+`;put(-46,0.02,57);orbit.yaw=-1.57;yield* hold(25)}`,act:`function*(){yield* go(4,57,{keep:true})}`,cam:`(p,f)=>[[p.x-3.9,p.y+1.9-1.0*ease(f/330),p.z+1.1],[p.x+1.5,p.y+1.0,p.z-.4],60]`},
+ slide:{n:216,setup:POWER.slice(0,-1)+`;put(28,0.02,17);orbit.yaw=0;yield* hold(25)}`,act:`function*(){const g=go(28,-16,{keep:true});for(let i=0;i<85;i++){g.next();yield}K('KeyC',true);for(let i=0;i<30;i++){g.next();yield}K('KeyC',false);while(!g.next().done)yield}`,cam:`(p,f)=>[[p.x-2.7,p.y+.5+.5*ease(f/216),p.z-2.6],[p.x,p.y+.75,p.z],52]`},
+}
