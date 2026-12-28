@@ -25,6 +25,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # GitHub cannot play videos this big on its own pages, so they are published next to the game.
+      - run: cp -r film dist/film
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -19,8 +19,8 @@
 
 <p align="center">
   <a href="https://sn3hhaa.github.io/rattlejaw/"><b>🎮 Play it in your browser</b></a> &nbsp;·&nbsp;
-  <a href="film/rattlejaw_gameplay_1080p60.mp4"><b>▶ Watch the gameplay</b></a> &nbsp;·&nbsp;
-  <a href="film/rattlejaw_cinematic_1080p60.mp4"><b>▶ Watch the game film</b></a> &nbsp;·&nbsp;
+  <a href="https://sn3hhaa.github.io/rattlejaw/film/rattlejaw_gameplay_1080p60.mp4"><b>▶ Watch the gameplay</b></a> &nbsp;·&nbsp;
+  <a href="https://sn3hhaa.github.io/rattlejaw/film/rattlejaw_cinematic_1080p60.mp4"><b>▶ Watch the game film</b></a> &nbsp;·&nbsp;
   <a href="#how-it-was-made">How it was made</a> &nbsp;·&nbsp;
   <a href="docs/ASSET_CREDITS.md">Credits</a>
 </p>
@@ -102,8 +102,8 @@ In the game, code places the city pieces. For these pictures the same pieces wer
 
 | Video | Length | What it shows |
 |---|---:|---|
-| [Gameplay](film/rattlejaw_gameplay_1080p60.mp4) | 2:47 | One full run with no cuts, through every area, with the normal camera and only the game's own sounds. |
-| [Game film](film/rattlejaw_cinematic_1080p60.mp4) | 1:31 | The finished game, 1080p60. |
+| [Gameplay](https://sn3hhaa.github.io/rattlejaw/film/rattlejaw_gameplay_1080p60.mp4) | 2:47 | One full run with no cuts, through every area, with the normal camera and only the game's own sounds. |
+| [Game film](https://sn3hhaa.github.io/rattlejaw/film/rattlejaw_cinematic_1080p60.mp4) | 1:31 | The finished game, 1080p60. |
 
 **About the footage.** The gameplay run was played by a script that presses the keys and turns the camera. Everything in the film is the real game. Its scenes were set up one by one and rendered frame by
 frame, some with film cameras the player does not have, and its score was made for the film.
