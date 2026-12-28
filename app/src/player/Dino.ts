@@ -12,6 +12,7 @@ export class Dino {
   mixer:T.AnimationMixer
   feet:Feet;lastSpeed=0;spring=0;momentum=0;turnVelocity=0
   actions=new Map<string,T.AnimationAction>()
+  keyed=new Map<T.Object3D,T.Quaternion>()
   phase=0; rest=0; bend=0; reaction=''; remaining=0
   static async load(){
     const loader=new GLTFLoader()
@@ -30,6 +31,7 @@ export class Dino {
     return new Dino(root,[...gltf.animations,...flight.animations])
   }
   constructor(public root:T.Object3D,clips:T.AnimationClip[]){
+    for(const n of ['pelvis','chest','jaw','skull','tail_1','tail_2','tail_3','tail_4','tail_5']){const b=root.getObjectByName(n);if(b)this.keyed.set(b,b.quaternion.clone())}
     this.mixer=new T.AnimationMixer(root);this.feet=new Feet(root)
     root.traverse(m=>{if(m instanceof T.SkinnedMesh){m.castShadow=true;m.frustumCulled=false}})
     for(const n of names){
@@ -109,7 +111,10 @@ export class Dino {
       a.enabled=a.weight>.0001
       a.time=['walk','run','sprint'].includes(n)?duration*this.phase:time[n]!==undefined?Math.min(duration,time[n]):(a.time+seconds)%duration
     }
+    // The mixer skips bones whose keyed pose did not change, so undo last frame's extra turns first.
+    for(const [bone,q] of this.keyed)bone.quaternion.copy(q)
     this.mixer.update(0)
+    for(const [bone,q] of this.keyed)q.copy(bone.quaternion)
     if(g?.active)this.root.getObjectByName('pelvis')!.rotateX(-.2*g.pitch)
     this.feet.update(this.phase,s,p.low,p.grounded&&!p.slide)
     const turn=T.MathUtils.clamp(p.yaw-p.oldYaw,-.16,.16)
