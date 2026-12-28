@@ -23,7 +23,6 @@ export async function boot(status:HTMLElement,show:ReturnType<typeof screens>){
   city.hud.hidden=true
   const {signal}=new AbortController()
   let mode='start',last=performance.now(),ending=0,redraw=true,intro=1
-  dino.rest=6
   function start(fresh:boolean){
     audio.unlock();if(fresh)city.reset()
     mode='play';status.textContent='';city.hud.hidden=false;input.clear();clock.debt=0;last=performance.now()
@@ -62,10 +61,11 @@ export async function boot(status:HTMLElement,show:ReturnType<typeof screens>){
     if(mode==='result'&&(ending-=seconds)<=0)menu('end')
     dino.root.position.lerpVectors(motor.prev,motor.pos,alpha)
     dino.root.rotation.y=motor.oldYaw+(motor.yaw-motor.oldYaw)*alpha
-    dino.update(motor,Math.min(5/60,seconds))
+    // While settling only the camera moves, so the dinosaur starts in the same pose as the title picture.
+    if(draw)dino.update(motor,Math.min(5/60,seconds))
     const yaw=orbit.yaw,pitch=orbit.pitch,t=intro*intro*(3-2*intro)
     if(t){orbit.yaw+=t*(2.63+.15*Math.sin((now-opened)*.00045));orbit.pitch-=t*.16}
-    if(mode==='start')dino.root.getObjectByName('jaw')?.rotateX(-.16*(1+Math.sin((now-opened)*.003)))
+    if(draw&&mode==='start')dino.root.getObjectByName('jaw')?.rotateX(-.16*(1+Math.sin((now-opened)*.003)))
     if(mode==='end'&&dino.remaining<=0)dino.react(city.run.won?'celebrate':'damage')
     orbit.follow(dino.root,world,motor.collider,seconds,motor.low,motor.glide.active?1+.25*motor.glide.pitch:0)
     orbit.pitch=pitch;orbit.yaw=yaw
