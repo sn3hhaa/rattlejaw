@@ -12,15 +12,15 @@ export function screens(status:HTMLElement,title:string,start:(fresh:boolean)=>v
   function store(k:string,value:number){try{localStorage.setItem(k,String(value))}catch{local=false}}
   let keys:(e:KeyboardEvent)=>void
   window.addEventListener('keydown',e=>{if(status.querySelector('main'))keys(e)},true)
-  return (mode:'start'|'pause'|'end',run:Run)=>{
-    const end=mode==='end',pause=mode==='pause',win=end&&run.won,record=win&&(!best||run.score<best)
-    if(record){best=run.score;store(key,best)}
+  return (mode:'start'|'pause'|'end',run?:Run)=>{
+    const end=mode==='end',pause=mode==='pause',win=end&&!!run?.won,record=win&&(!best||run!.score<best)
+    if(record){best=run!.score;store(key,best)}
     const sound=()=>{audio.unlock();audio.play('step')}
     function draw(page='',index=0){
       const head=page||(end?win?'City lit':'Game over':pause?'Paused':title)
       const options=page==='Options',controls=page==='Controls'
       const labels=options?['Volume','Back']:controls?['Back']:[pause?'Resume':end?'Retry':'Play',...(pause?['Restart']:[]),'Options','Controls']
-      const copy=controls?'WASD　Move　/　Shift　Run<br>Drag or arrows　Look　/　C　Slide<br>Space　Jump twice　/　Hold to glide<br>A D　Bank　/　W S　Dive & flare<br>E　Use　/　M　Map　/　Esc　Pause':page?'':end?win?`${record?'New best!  ':''}${stamp(run.score)}　·　${run.count} cubes`:run.cause+'?  Ouch.':pause?`${stamp(run.ticks)}　·　${run.count} cubes`:best?`${local?'Best':'Session'}  ${stamp(best)}`:''
+      const copy=controls?'WASD　Move　/　Shift　Run<br>Drag or arrows　Look　/　C　Slide<br>Space　Jump twice　/　Hold to glide<br>A D　Bank　/　W S　Dive & flare<br>E　Use　/　M　Map　/　Esc　Pause':page?'':end?win?`${record?'New best!  ':''}${stamp(run!.score)}　·　${run!.count} cubes`:run!.cause+'?  Ouch.':pause?`${stamp(run!.ticks)}　·　${run!.count} cubes`:best?`${local?'Best':'Session'}  ${stamp(best)}`:''
       status.innerHTML=`<main class="${end&&!win?'loss':''}"><h1>${lettering(head,head===title)}</h1>${copy?`<p>${copy}</p>`:''}<nav>${labels.map(s=>`<button aria-label="${s}">${lettering(s)}${s==='Volume'?'<span></span>':''}</button>`).join('')}</nav></main>`
       const buttons=Array.from(status.querySelectorAll('button'))
       function select(i:number){index=(i+labels.length)%labels.length;buttons.forEach((b,j)=>b.classList.toggle('on',j===index))}

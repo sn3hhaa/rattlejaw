@@ -190,6 +190,6 @@ The raw screen recordings and the reference pictures are not included.
 ## Credits
 
 - Creative direction: [@sn3hhaa](https://github.com/sn3hhaa) (X [@sn3hhaa](https://x.com/sn3hhaa)).
-- Game, models, animation and game sound: GPT-6.3 Astra (`openai/gpt-6.3-astra`) through GMI Cloud. Start-up loading was tuned after the build.
+- Game, models, animation and game sound: GPT-6.3 Astra (`openai/gpt-6.3-astra`) through GMI Cloud.
 - Third-party software: [docs/ASSET_CREDITS.md](docs/ASSET_CREDITS.md).
 - No open-source licence has been chosen; all rights in the original work are reserved by the author.

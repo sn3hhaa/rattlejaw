@@ -5,18 +5,14 @@ import {Vector3} from 'three'
 import {loadKit,districtView} from './render/relay'
 import {crossroads} from './content/crossroads'
 import {audio} from './core/audio'
-import {screens} from './screens'
+import type {screens} from './screens'
 import {session,colliders} from './city/district'
-import './ui.css'
 import {clearance} from './city/clearance'
 import {Dino} from './player/Dino'
 import {Motor} from './player/Motor'
 import {Orbit} from './camera/Orbit'
 
-const TITLE='RATTLEJAW'
-document.title=TITLE
-const status=document.querySelector<HTMLElement>('#status')!
-async function boot(){
+export async function boot(status:HTMLElement,show:ReturnType<typeof screens>){
   const [dino,kit]=await Promise.all([Dino.load(),loadKit(),R.init()])
   const data=crossroads()
   const {scene,renderer,render,warm,fx}=stage(data),world=new R.World({x:0,y:-24,z:0})
@@ -24,6 +20,7 @@ async function boot(){
   const motor=new Motor(world,new Vector3(...data.spawn)), orbit=new Orbit(),input=new Input(),clock=new Clock(),empty=new Input()
   motor.guard=clearance(data)
   const city=session(scene,data,dino,orbit,motor,pad),view=districtView(scene,data,kit)
+  city.hud.hidden=true
   const {signal}=new AbortController()
   let mode='start',last=performance.now(),ending=0,redraw=true,intro=1
   dino.rest=6
@@ -31,14 +28,13 @@ async function boot(){
     audio.unlock();if(fresh)city.reset()
     mode='play';status.textContent='';city.hud.hidden=false;input.clear();clock.debt=0;last=performance.now()
   }
-  const show=screens(status,TITLE,start)
   function menu(next:'start'|'pause'|'end'){
-    mode=next;city.map.close();input.clear();city.hud.hidden=true;show(next,city.run)
+    mode=next;city.map.close();input.clear();city.hud.hidden=true;if(next!=='start')show(next,city.run)
   }
   orbit.follow(dino.root,world,motor.collider,0,motor.low,0)
   view(orbit.camera,dino.root.position,city.time,city.power,city.found)
   audio.prepare();await warm(orbit.camera,dino.root.position);last=performance.now()
-  document.body.append(renderer.domElement);menu('start')
+  let opened=0
   input.bind(renderer.domElement,()=>{if(mode==='play')menu('pause');else if(mode==='pause')start(false)},signal)
   window.addEventListener('keydown',e=>{
     if(e.repeat)return
@@ -49,7 +45,8 @@ async function boot(){
   window.addEventListener('resize',()=>redraw=true)
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')menu('pause')},{signal})
   if(import.meta.env.DEV)Object.assign(window,{motor,orbit,dino,renderer,city,fx,scene,input,empty,data})
-  renderer.setAnimationLoop(now=>{
+  function frame(now:number,draw=true){
+    if(!draw||!opened)opened=now
     if(mode==='pause'&&!redraw)return
     redraw=false
     const seconds=mode==='pause'?0:Math.max(0,(now-last)/1000);last=now
@@ -67,8 +64,8 @@ async function boot(){
     dino.root.rotation.y=motor.oldYaw+(motor.yaw-motor.oldYaw)*alpha
     dino.update(motor,Math.min(5/60,seconds))
     const yaw=orbit.yaw,pitch=orbit.pitch,t=intro*intro*(3-2*intro)
-    if(t){orbit.yaw+=t*(2.63+.15*Math.sin(now*.00045));orbit.pitch-=t*.16}
-    if(mode==='start')dino.root.getObjectByName('jaw')?.rotateX(-.16*(1+Math.sin(now*.003)))
+    if(t){orbit.yaw+=t*(2.63+.15*Math.sin((now-opened)*.00045));orbit.pitch-=t*.16}
+    if(mode==='start')dino.root.getObjectByName('jaw')?.rotateX(-.16*(1+Math.sin((now-opened)*.003)))
     if(mode==='end'&&dino.remaining<=0)dino.react(city.run.won?'celebrate':'damage')
     orbit.follow(dino.root,world,motor.collider,seconds,motor.low,motor.glide.active?1+.25*motor.glide.pitch:0)
     orbit.pitch=pitch;orbit.yaw=yaw
@@ -82,8 +79,14 @@ async function boot(){
       eye.addScaledVector(dir,hit?Math.max(0,hit.time_of_impact-.02):1)
       orbit.camera.lookAt(dino.root.position.clone().add(new Vector3(0,1.12,0)).lerp(new Vector3(x-17,y+.4,z+8),t))
     }
+    if(!draw)return
     view(orbit.camera,dino.root.position,city.time,city.power,city.found)
     render(orbit.camera,dino.root.position)
-  })
+  }
+  // Settle the camera unseen. The first live frame then matches the title picture, so fade from one to the other.
+  menu('start');for(let i=0,t=last;i<150;i++)frame(t+=1000/60,false)
+  opened=0;last=performance.now()
+  document.body.append(renderer.domElement);renderer.domElement.animate([{opacity:0},{opacity:1}],350)
+  renderer.setAnimationLoop(now=>frame(now))
+  return start
 }
-boot().catch(err=>{console.error(err);status.textContent=`${err} • CLICK TO RETRY`;status.onclick=()=>location.reload()})
