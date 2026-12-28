@@ -1,4 +1,5 @@
 import {night} from './night'
+import {Pace} from './pace'
 import * as T from 'three'
 import {FullScreenQuad} from 'three/addons/postprocessing/Pass.js'
 import type {District} from '../content/district'
@@ -55,8 +56,9 @@ export function stage(data:District){
   Object.assign(light.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.2,far:28});light.shadow.camera.updateProjectionMatrix()
   const rim=new T.DirectionalLight(0x66baff,1.14);rim.position.set(-3,2,-4)
   scene.add(light,light.target,rim,new T.HemisphereLight(0x9999ff,0xa04bb8,1.04))
+  const pace=new Pace()
   function render(camera:T.PerspectiveCamera,pos:T.Vector3){
-    const ratio=Math.min(1,1920/innerWidth,1080/innerHeight),w=Math.floor(innerWidth*ratio),h=Math.floor(innerHeight*ratio)
+    const ratio=Math.min(1,1920/innerWidth,1080/innerHeight)*pace.scale,w=Math.floor(innerWidth*ratio),h=Math.floor(innerHeight*ratio)
     if(renderer.domElement.width!==w || renderer.domElement.height!==h){
       renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
     }
@@ -64,7 +66,7 @@ export function stage(data:District){
     const high=T.MathUtils.smoothstep(pos.y,16,43)
     light.color.setHex(0xa198ff).lerp(new T.Color(0xa5e9ff),high);light.intensity=1.22+high*1.32
     light.position.set(4,8-high*3,3+high*6).add(pos);light.target.position.copy(pos)
-    fx.draw(scene,camera,w,h)
+    fx.draw(scene,camera,w,h);pace.frame(performance.now())
   }
   // Draw every piece once before the menu, so its shaders, textures and buffers are ready before play.
   async function warm(camera:T.PerspectiveCamera,pos:T.Vector3){

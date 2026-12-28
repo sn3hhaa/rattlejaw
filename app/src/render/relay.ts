@@ -43,14 +43,19 @@ export function districtView(scene:T.Scene,data:District,kit:Awaited<ReturnType<
   extras.push({asset:'relay_core',p:data.relay.p,size:[1.25,1.25,1.25],yaw:0,standby:1})
   const all=[...data.items,...extras],names=new Map<string,number>()
   for(const i of all)for(const key of [i.asset,proxy[i.asset]])if(key)names.set(key,(names.get(key)||0)+1)
-  const batches=new Map<string,{mesh:T.InstancedMesh,finish:T.InstancedBufferAttribute}>()
+  // Lay down depth first, a hair further back, so walls hidden behind other walls are never shaded.
+  const depth=new T.MeshBasicMaterial({colorWrite:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})
+  const batches=new Map<string,{mesh:T.InstancedMesh,ahead:T.InstancedMesh,finish:T.InstancedBufferAttribute,casts:boolean}>()
   for(const [key,n] of names){
     const base=kit.get(key);if(!base)throw Error('Missing kit piece: '+key)
     const finish=new T.InstancedBufferAttribute(new Float32Array(4*n),4)
     const geo=base.geometry.clone();geo.setAttribute('finish',finish)
     const mesh=new T.InstancedMesh(geo,material,n);mesh.setColorAt(0,new T.Color());mesh.frustumCulled=false
     mesh.receiveShadow=true;mesh.castShadow=['broth_cart','battery_crate','relay_tree','sky_lift','parasol','vending','planter','bin','cargo_crate'].includes(key)
-    mesh.name=key;root.add(mesh);batches.set(key,{mesh,finish})
+    mesh.name=key;root.add(mesh)
+
+    const ahead=new T.InstancedMesh(geo,depth,0);ahead.instanceMatrix=mesh.instanceMatrix;ahead.frustumCulled=false;ahead.renderOrder=-1;root.add(ahead)
+    batches.set(key,{mesh,ahead,finish,casts:mesh.castShadow})
   }
   const dummy=new T.Object3D(),empty=new T.Color(-1,-1,-1)
   const entries=all.map((i,index)=>{
@@ -68,7 +73,7 @@ export function districtView(scene:T.Scene,data:District,kit:Awaited<ReturnType<
     camera.updateMatrixWorld();frustum.setFromProjectionMatrix(pv.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
     lighting(p,power);gates(found)
     signs(camera,power,frustum)
-    for(const {mesh} of batches.values())mesh.count=0
+    for(const {mesh} of batches.values()){mesh.count=0;mesh.castShadow=false}
     for(const e of entries){
       const {i,extra,sphere,origin,wall,light}=e
       if(i.asset==='lift_pad'){origin.y=i.p[1];sphere.center.y=i.p[1]+.15}
@@ -81,7 +86,9 @@ export function districtView(scene:T.Scene,data:District,kit:Awaited<ReturnType<
       if(!e.far&&sphere.radius<2.1&&distance>(high?89:35)&&extra<0&&i.asset!=='sidewalk')continue
       if(high&&distance>48&&origin.y<3&&sphere.radius<3&&extra<0&&!['lane_road','sidewalk','crossing'].includes(i.asset))continue
       const useProxy=e.far&&distance>26
-      const {mesh,finish}=useProxy?e.far!:e.batch
+      const {mesh,finish,casts}=useProxy?e.far!:e.batch
+      // The shadow map only covers the few metres around the dinosaur.
+      if(casts&&!mesh.castShadow&&p.distanceTo(sphere.center)<20+sphere.radius)mesh.castShadow=true
       const core=extra===data.cubes.length
       if(core?p.distanceToSquared(origin)<2.1:extra>=0&&found(data.cubes[extra].id))continue
       const k=mesh.count++,v=power(origin,i.standby??.43)
@@ -94,8 +101,8 @@ export function districtView(scene:T.Scene,data:District,kit:Awaited<ReturnType<
       }
       finish.setXYZW(k,wall.r,wall.g,wall.b,v);mesh.setColorAt(k,light)
     }
-    for(const {mesh,finish} of batches.values()){
-      mesh.visible=mesh.count>0
+    for(const {mesh,ahead,finish} of batches.values()){
+      ahead.count=mesh.count;mesh.visible=mesh.count>0;ahead.visible=mesh.visible
       if(mesh.visible){mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor!.needsUpdate=true;finish.needsUpdate=true}
     }
   }
